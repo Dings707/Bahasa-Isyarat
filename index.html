@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Belajar Bahasa Isyarat SIBI dengan umpan balik kamera real-time."
+    />
+    <title>Isyarat · Belajar Bahasa Isyarat</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤟</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Bilah atas (laptop) -->
+    <header class="topbar" id="topbar">
+      <button class="brand" data-go="menu" aria-label="Ke menu utama">
+        <span class="logo" aria-hidden="true"
+          ><svg viewBox="0 0 40 40">
+            <rect width="40" height="40" rx="11" fill="#E8A317" />
+            <path
+              d="M14 27V15a2 2 0 1 1 4 0v8m0-3V10a2 2 0 1 1 4 0v10m0-6V12a2 2 0 1 1 4 0v9m0-4a2 2 0 1 1 4 0v6a6 6 0 0 1-6 6h-2a7 7 0 0 1-6-3.5L10 22"
+              fill="none"
+              stroke="#0E2233"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+        ></span>
+        <span>Isyarat</span>
+      </button>
+      <nav class="navdesk" aria-label="Navigasi utama">
+        <button data-go="belajar" data-nav="belajar">Belajar</button>
+        <button data-go="praktik-pilih" data-nav="praktik">Praktik</button>
+        <button data-go="tantangan" data-nav="tantangan">Tantangan</button>
+        <button data-go="atur" data-nav="atur">Atur</button>
+      </nav>
+    </header>
+
+    <main id="app">
+      <!-- ============ SPLASH ============ -->
+      <section class="screen splash" data-screen="splash" hidden>
+        <div class="splash-isi">
+          <div class="splash-top">
+            <span class="logo besar" aria-hidden="true"
+              ><svg viewBox="0 0 40 40">
+                <rect width="40" height="40" rx="11" fill="#E8A317" />
+                <path
+                  d="M14 27V15a2 2 0 1 1 4 0v8m0-3V10a2 2 0 1 1 4 0v10m0-6V12a2 2 0 1 1 4 0v9m0-4a2 2 0 1 1 4 0v6a6 6 0 0 1-6 6h-2a7 7 0 0 1-6-3.5L10 22"
+                  fill="none"
+                  stroke="#0E2233"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+            ></span>
+            <span class="nama-app">Isyarat</span>
+          </div>
+          <div class="splash-tengah">
+            <svg class="tangan-besar" viewBox="0 0 120 120" aria-hidden="true">
+              <path
+                d="M40 74V34a6 6 0 0 1 12 0v30M52 60V24a6 6 0 0 1 12 0v40M64 62V30a6 6 0 0 1 12 0v36M76 66V42a6 6 0 0 1 12 0v30a22 22 0 0 1-22 22H66a24 24 0 0 1-20-10L28 70a6 6 0 0 1 8-9l10 9"
+                fill="none"
+                stroke="#F2F6F8"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <h1>Belajar isyarat, lalu coba langsung.</h1>
+            <p>
+              Tonton peraga, tirukan dengan kamera, dan lihat langsung mana yang
+              sudah tepat.
+            </p>
+          </div>
+          <button class="btn utama lebar" data-go="menu">Mulai belajar</button>
+        </div>
+      </section>
+
+      <!-- ============ MENU ============ -->
+      <section class="screen" data-screen="menu" hidden>
+        <div class="wadah">
+          <header class="sapaan">
+            <p class="kicker">Selamat datang</p>
+            <h1>Hari ini, mau belajar apa?</h1>
+          </header>
+
+          <div class="kartu lanjut">
+            <div>
+              <p class="kicker">Lanjutkan</p>
+              <h3 id="m-lanjut-judul">Huruf A</h3>
+              <p class="muted" id="m-siap">Memuat data gestur…</p>
+            </div>
+            <div class="lanjut-kanan">
+              <div class="huruf-tanda" id="m-lanjut-huruf">A</div>
+              <button class="btn utama" id="m-lanjut-btn">Lanjut</button>
+            </div>
+          </div>
+
+          <div class="menu-grid">
+            <button class="kartu menu-item" data-go="belajar">
+              <span class="ikon"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"
+                  /></svg
+              ></span>
+              <span class="teks"
+                ><strong>Belajar</strong
+                ><small>Katalog isyarat dengan video peraga</small></span
+              >
+              <span class="panah" aria-hidden="true">→</span>
+            </button>
+            <button class="kartu menu-item" data-go="praktik-pilih">
+              <span class="ikon"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M23 7l-7 5 7 5V7zM1 5h15v14H1z" /></svg
+              ></span>
+              <span class="teks"
+                ><strong>Praktik</strong
+                ><small>Tirukan dengan kamera, dapat umpan balik</small></span
+              >
+              <span class="panah" aria-hidden="true">→</span>
+            </button>
+            <button class="kartu menu-item" data-go="tantangan">
+              <span class="ikon"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="13" r="8" />
+                  <path d="M12 9v4l2.5 2.5M9 2h6" /></svg
+              ></span>
+              <span class="teks"
+                ><strong>Tantangan</strong
+                ><small>Soal berwaktu, lihat skor dan kesalahan</small></span
+              >
+              <span class="panah" aria-hidden="true">→</span>
+            </button>
+            <button class="kartu menu-item" data-go="atur">
+              <span class="ikon"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="3" />
+                  <path
+                    d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"
+                  /></svg
+              ></span>
+              <span class="teks"
+                ><strong>Atur</strong
+                ><small>Kamera, suara, dan data</small></span
+              >
+              <span class="panah" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BELAJAR ============ -->
+      <section class="screen" data-screen="belajar" hidden>
+        <div class="atas">
+          <button class="btn-ikon" data-go="menu" aria-label="Kembali">
+            ←
+          </button>
+          <h2>Belajar</h2>
+        </div>
+        <div class="wadah">
+          <div class="segmen" role="group" aria-label="Kategori">
+            <button data-kat="alfabet" aria-pressed="true">Alfabet</button>
+            <button data-kat="angka" aria-pressed="false">Angka</button>
+            <button data-kat="sapaan" aria-pressed="false">Sapaan</button>
+          </div>
+          <div class="kisi" id="kisi"></div>
+          <p class="muted catatan">
+            Huruf bergerak (J dan Z) dipelajari lewat video. Kamera hanya
+            menilai isyarat statis.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ DETAIL ============ -->
+      <section class="screen" data-screen="detail" hidden>
+        <div class="atas">
+          <button
+            class="btn-ikon"
+            data-go="belajar"
+            aria-label="Kembali ke katalog"
+          >
+            ←
+          </button>
+          <h2 id="d-judul">Isyarat</h2>
+        </div>
+        <div class="wadah detail-grid">
+          <div class="kartu">
+            <div class="video-box">
+              <video
+                id="d-video"
+                controls
+                playsinline
+                preload="metadata"
+              ></video>
+              <div class="video-kosong" id="d-video-kosong" hidden>
+                <span class="huruf-besar-tipis" id="d-glyph-kosong">A</span>
+                <p>
+                  Video peraga belum tersedia.<br /><small
+                    >Letakkan di assets/video</small
+                  >
+                </p>
+              </div>
+            </div>
+            <div class="kontrol">
+              <span class="muted">Kecepatan</span>
+              <div class="seg-kecil" role="group" aria-label="Kecepatan video">
+                <button data-speed="0.5" aria-pressed="false">0,5×</button>
+                <button data-speed="1" aria-pressed="true">1×</button>
+              </div>
+              <button class="btn kedua" id="d-audio">Putar pelafalan</button>
+            </div>
+          </div>
+
+          <div class="kartu">
+            <div class="judul-kecil">
+              <div class="huruf-tanda" id="d-glyph">A</div>
+              <div>
+                <h3 id="d-nama">Isyarat A</h3>
+                <p class="muted" id="d-sub">Isyarat statis</p>
+              </div>
+            </div>
+            <h4>Cara membentuknya</h4>
+            <ol class="langkah" id="d-langkah"></ol>
+            <button class="btn utama lebar" id="btn-coba" data-go="praktik">
+              Coba di Praktik
+            </button>
+            <p class="muted" id="note-gerak" hidden>
+              Huruf ini bergerak, jadi dipelajari lewat video peraga. Kamera
+              tidak menilai gerakannya.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRAKTIK: PILIH ============ -->
+      <section class="screen" data-screen="praktik-pilih" hidden>
+        <div class="atas">
+          <button class="btn-ikon" data-go="menu" aria-label="Kembali">
+            ←
+          </button>
+          <h2>Pilih isyarat</h2>
+        </div>
+        <div class="wadah">
+          <p class="muted">
+            Pilih huruf yang ingin ditirukan. Titik hijau berarti data gestur
+            huruf itu sudah tersedia.
+          </p>
+          <div class="kisi" id="kisi-pilih"></div>
+        </div>
+      </section>
+
+      <!-- ============ PRAKTIK: KAMERA ============ -->
+      <section class="screen" data-screen="praktik" hidden>
+        <div class="atas">
+          <button
+            class="btn-ikon"
+            data-go="praktik-pilih"
+            aria-label="Ganti isyarat"
+          >
+            ←
+          </button>
+          <h2>Mode Praktik</h2>
+          <span class="pill-kecil" id="p-pill-kemiripan">0%</span>
+        </div>
+        <div class="wadah layout-kamera">
+          <div class="kamera-kartu">
+            <div class="kamera" id="p-kamera">
+              <video id="p-video" autoplay playsinline muted></video>
+              <canvas id="p-kanvas"></canvas>
+              <div class="pill-atas">
+                <span class="pill" id="p-pill-kamera">Kamera belum aktif</span>
+              </div>
+              <div class="overlay" id="p-overlay">
+                <div class="overlay-isi">
+                  <h3 id="p-ov-judul">Aktifkan kamera</h3>
+                  <p id="p-ov-teks">
+                    Izinkan akses kamera agar tangan Anda bisa dinilai. Gambar
+                    tidak dikirim ke mana pun.
+                  </p>
+                  <button class="btn utama" id="p-ov-btn">
+                    Aktifkan kamera
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="muted kecil">
+              Gambar kamera hanya diproses di perangkat ini.
+            </p>
+          </div>
+
+          <aside class="kartu panel-praktik">
+            <p class="kicker">Isyarat target</p>
+            <div class="target" id="p-target">A</div>
+            <p class="muted" id="p-nama">Alfabet · Huruf A</p>
+
+            <div class="status" id="p-status" role="status" aria-live="polite">
+              Aktifkan kamera untuk mulai.
+            </div>
+
+            <div class="metrik">
+              <div class="baris-metrik">
+                <span class="muted">Kemiripan</span
+                ><strong id="p-pct">0%</strong>
+              </div>
+              <div class="bilah"><span id="p-bilah"></span></div>
+              <p class="kecil muted">
+                Bilah ini naik saat pose bertahan 0,5 detik.
+              </p>
+            </div>
+
+            <div class="tombol-tumpuk">
+              <button class="btn utama lebar" id="p-berikut">
+                Isyarat berikutnya
+              </button>
+              <div class="grup">
+                <button class="btn kedua" id="p-lihat">Lihat peraga</button>
+                <button class="btn kedua" id="p-cermin">Cermin: aktif</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ TANTANGAN: MULAI ============ -->
+      <section class="screen" data-screen="tantangan" hidden>
+        <div class="atas">
+          <button class="btn-ikon" data-go="menu" aria-label="Kembali">
+            ←
+          </button>
+          <h2>Tantangan</h2>
+        </div>
+        <div class="wadah">
+          <div class="kartu tantangan-mulai">
+            <p class="kicker">Uji kemampuanmu</p>
+            <h2>Tirukan huruf yang muncul</h2>
+            <p>
+              Setiap soal punya waktu 10 detik. Pose harus bertahan 0,5 detik
+              agar dihitung benar.
+            </p>
+            <div>
+              <h4>Jumlah soal</h4>
+              <div class="seg-kecil" role="group" aria-label="Jumlah soal">
+                <button data-jumlah="5" aria-pressed="true">5 soal</button>
+                <button data-jumlah="10" aria-pressed="false">10 soal</button>
+                <button data-jumlah="20" aria-pressed="false">20 soal</button>
+              </div>
+            </div>
+            <p class="peringatan" id="t-peringatan" hidden>
+              Belum ada data gestur. Rekam dulu huruf yang ingin diuji.
+            </p>
+            <button class="btn utama lebar" id="t-mulai">
+              Mulai tantangan
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TANTANGAN: SOAL ============ -->
+      <section class="screen" data-screen="soal" hidden>
+        <div class="atas">
+          <button
+            class="btn-ikon"
+            data-go="tantangan"
+            aria-label="Hentikan tantangan"
+          >
+            ←
+          </button>
+          <h2 id="s-nomor">Soal 1 dari 5</h2>
+        </div>
+        <div class="wadah layout-kamera">
+          <div class="kamera-kartu">
+            <div class="kamera" id="s-kamera">
+              <video id="s-video" autoplay playsinline muted></video>
+              <canvas id="s-kanvas"></canvas>
+              <div class="overlay" id="s-overlay">
+                <div class="overlay-isi">
+                  <h3 id="s-ov-judul">Aktifkan kamera</h3>
+                  <p id="s-ov-teks">Izinkan kamera untuk tantangan ini.</p>
+                  <button class="btn utama" id="s-ov-btn">
+                    Aktifkan kamera
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="kartu soal-panel">
+            <div class="bilah tipis"><span id="s-bilah"></span></div>
+            <div class="cincin" id="s-cincin">
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="44"
+                  fill="none"
+                  stroke="#DCE6EB"
+                  stroke-width="8"
+                />
+                <circle
+                  id="s-isi"
+                  cx="50"
+                  cy="50"
+                  r="44"
+                  fill="none"
+                  stroke="#E8A317"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke-dasharray="276.46"
+                  stroke-dashoffset="0"
+                />
+              </svg>
+              <span id="s-sisa">10</span>
+            </div>
+            <p class="muted">Tirukan isyarat ini</p>
+            <div class="target" id="s-huruf">A</div>
+            <div class="status" id="s-status">
+              Tahan pose sampai bilah penuh.
+            </div>
+            <button class="btn kedua lebar" id="s-lewati">Lewati</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============ HASIL ============ -->
+      <section class="screen" data-screen="hasil" hidden>
+        <div class="atas">
+          <button class="btn-ikon" data-go="menu" aria-label="Kembali ke menu">
+            ←
+          </button>
+          <h2>Hasil tantangan</h2>
+        </div>
+        <div class="wadah">
+          <div class="kartu skor-kartu">
+            <p class="kicker">Skor kamu</p>
+            <div class="skor" id="h-skor">0/5</div>
+            <p id="h-akurasi">Akurasi 0%</p>
+          </div>
+          <div class="kartu">
+            <h3>Isyarat yang perlu diulang</h3>
+            <div class="chip-salah" id="h-salah"></div>
+            <p class="muted" id="h-kosong">Sempurna! Semua isyarat tepat.</p>
+          </div>
+          <div class="grup-vertikal">
+            <button class="btn utama lebar" id="h-ulangi">
+              Ulangi tantangan
+            </button>
+            <button class="btn kedua lebar" data-go="belajar">
+              Pelajari katalog
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ATUR ============ -->
+      <section class="screen" data-screen="atur" hidden>
+        <div class="atas">
+          <button class="btn-ikon" data-go="menu" aria-label="Kembali">
+            ←
+          </button>
+          <h2>Atur</h2>
+        </div>
+        <div class="wadah">
+          <div class="kartu">
+            <div class="baris-atur">
+              <div>
+                <strong>Cermin kamera</strong
+                ><small>Tampilan seperti cermin</small>
+              </div>
+              <label class="switch"
+                ><input type="checkbox" id="a-mirror" /><span></span
+              ></label>
+            </div>
+            <div class="baris-atur">
+              <div>
+                <strong>Efek suara</strong
+                ><small>Bunyi saat isyarat diterima</small>
+              </div>
+              <label class="switch"
+                ><input type="checkbox" id="a-suara" /><span></span
+              ></label>
+            </div>
+            <div class="baris-atur">
+              <div>
+                <strong>Kecepatan video</strong
+                ><small>Dipakai saat membuka peraga</small>
+              </div>
+              <select id="a-kecepatan" class="pilih">
+                <option value="1">1×</option>
+                <option value="0.5">0,5×</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kartu">
+            <h3>Data</h3>
+            <p class="muted">
+              Pengaturan disimpan di perangkat ini saja. Tidak ada akun dan
+              tidak ada data yang dikirim.
+            </p>
+            <button class="btn bahaya lebar" id="a-reset">
+              Kembalikan pengaturan awal
+            </button>
+          </div>
+
+          <div class="kartu">
+            <h3>Keluar</h3>
+            <p class="muted">
+              Tutup sesi belajar dan kembali ke layar pembuka.
+            </p>
+            <button class="btn kedua lebar" id="a-keluar">Keluar</button>
+          </div>
+          <p class="muted kecil center">
+            Isyarat · prototipe 0.2 · konten isyarat perlu divalidasi penutur
+            atau guru SLB
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bilah navigasi bawah (HP) -->
+    <nav class="bottomnav" id="bottomnav" aria-label="Navigasi utama" hidden>
+      <button data-go="belajar" data-nav="belajar">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"
+          />
+        </svg>
+        Belajar
+      </button>
+      <button data-go="praktik-pilih" data-nav="praktik">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M23 7l-7 5 7 5V7zM1 5h15v14H1z" />
+        </svg>
+        Praktik
+      </button>
+      <button data-go="tantangan" data-nav="tantangan">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="13" r="8" />
+          <path d="M12 9v4l2.5 2.5M9 2h6" />
+        </svg>
+        Tantangan
+      </button>
+      <button data-go="atur" data-nav="atur">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"
+          />
+        </svg>
+        Atur
+      </button>
+    </nav>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
