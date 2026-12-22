@@ -1,10 +1,10 @@
-import { HURUF, BERGERAK, ANGKA, LANGKAH, LANGKAH_UMUM } from "./katalog.js";
+import { HURUF, BERGERAK, ANGKA, SAPAAN, VIDEO_URUTAN, LANGKAH, LANGKAH_UMUM } from "./katalog.js";
 import { Pengenal, SesiKamera } from "./kamera.js";
 
 // ===================== Util & pengaturan =====================
 const $ = id => document.getElementById(id);
 const KUNCI = "isyarat-pengaturan";
-const DEFAULT = { mirror: true, suara: true, kecepatan: 1 };
+const DEFAULT = { mirror: true, gelap: false, suara: true, kecepatan: 1 };
 
 function bacaPengaturan() {
   try { return { ...DEFAULT, ...(JSON.parse(localStorage.getItem(KUNCI)) || {}) }; }
@@ -12,6 +12,8 @@ function bacaPengaturan() {
 }
 const pengaturan = bacaPengaturan();
 const simpanPengaturan = () => localStorage.setItem(KUNCI, JSON.stringify(pengaturan));
+const terapkanGelap = () => document.body.classList.toggle("gelap", !!pengaturan.gelap);
+terapkanGelap();
 
 const st = {
   pengenal: new Pengenal({}),
@@ -51,10 +53,16 @@ function toast(pesan, ms = 3200) {
 // ===================== Data gestur =====================
 async function muatData() {
   try {
-    const res = await fetch("data/gestur-sibi.json", { cache: "no-store" });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const j = await res.json();
-    st.pengenal = new Pengenal(j.data || {});
+    const [resHuruf, resAngka, resSapaan] = await Promise.all([
+      fetch("data/gestur-sibi.json", { cache: "no-store" }),
+      fetch("data/angka-sibi.json", { cache: "no-store" }),
+      fetch("data/sapaan-sibi.json", { cache: "no-store" }),
+    ]);
+    if (!resHuruf.ok) throw new Error("HTTP " + resHuruf.status);
+    if (!resAngka.ok) throw new Error("HTTP " + resAngka.status);
+    if (!resSapaan.ok) throw new Error("HTTP " + resSapaan.status);
+    const [huruf, angka, sapaan] = await Promise.all([resHuruf.json(), resAngka.json(), resSapaan.json()]);
+    st.pengenal = new Pengenal({ ...(huruf.data || {}), ...(angka.data || {}), ...(sapaan.data || {}) });
     st.siap = true;
   } catch {
     st.siap = false;
@@ -106,6 +114,7 @@ document.addEventListener("click", e => {
 // ===================== Menu =====================
 function renderMenu() {
   $("m-lanjut-huruf").textContent = st.target;
+  $("m-lanjut-huruf").classList.toggle("frasa", st.target.length > 3);
   $("m-lanjut-judul").textContent = "Huruf " + st.target;
   const ada = st.pengenal.adaHuruf(st.target);
   const jumlah = HURUF.filter(h => !BERGERAK.has(h) && st.pengenal.adaHuruf(h)).length;
@@ -119,6 +128,7 @@ $("m-lanjut-btn").addEventListener("click", () => bukaDetail(st.target));
 function daftarKategori() {
   if (st.kategori === "alfabet") return HURUF;
   if (st.kategori === "angka") return ANGKA;
+  if (st.kategori === "sapaan") return SAPAAN;
   return [];
 }
 
@@ -133,7 +143,8 @@ function renderKatalog() {
   kisi.innerHTML = daftar.map(h => {
     const gerak = BERGERAK.has(h);
     const siap = st.pengenal.adaHuruf(h);
-    return `<button class="kartu-huruf ${gerak ? "gerak" : ""}" data-huruf="${h}" aria-label="Huruf ${h}${gerak ? ", bergerak" : ""}">
+    const frasa = h.length > 3;
+    return `<button class="kartu-huruf ${gerak ? "gerak" : ""} ${frasa ? "frasa" : ""}" data-huruf="${h}" aria-label="Huruf ${h}${gerak ? ", bergerak" : ""}">
       <span class="glyph">${h}</span>
       <span class="meta">${gerak ? "Bergerak" : siap ? "Siap dinilai" : "Peraga"}</span>
     </button>`;
@@ -158,6 +169,7 @@ function isiDetail() {
   const gerak = BERGERAK.has(h);
   $("d-judul").textContent = "Huruf " + h;
   $("d-glyph").textContent = h;
+  $("d-glyph").classList.toggle("frasa", h.length > 3);
   $("d-glyph-kosong").textContent = h;
   $("d-nama").textContent = "Isyarat " + h;
   $("d-sub").textContent = gerak ? "Isyarat bergerak · dipelajari lewat video" : "Isyarat statis · bisa dinilai kamera";
@@ -174,8 +186,16 @@ function setVideo() {
   const kosong = $("d-video-kosong");
   v.hidden = false;
   kosong.hidden = true;
+  const urutan = VIDEO_URUTAN[st.target];
+  let idx = 0;
   v.onerror = () => { v.hidden = true; kosong.hidden = false; };
-  v.src = `assets/video/${st.target}_depan.mp4`;
+  v.onended = urutan ? () => {
+    idx = (idx + 1) % urutan.length;
+    v.src = `assets/video/${urutan[idx]}_depan.mp4`;
+    v.load();
+    v.play().catch(() => {});
+  } : null;
+  v.src = `assets/video/${urutan ? urutan[0] : st.target}_depan.mp4`;
   v.load();
 }
 function setKecepatan(k) {
@@ -462,6 +482,7 @@ $("h-salah").addEventListener("click", e => {
 // ===================== Atur =====================
 function renderAtur() {
   $("a-mirror").checked = pengaturan.mirror;
+  $("a-gelap").checked = !!pengaturan.gelap;
   $("a-suara").checked = pengaturan.suara;
   $("a-kecepatan").value = String(pengaturan.kecepatan);
 }
@@ -469,12 +490,22 @@ $("a-mirror").addEventListener("change", e => {
   pengaturan.mirror = e.target.checked; simpanPengaturan();
   if (st.sesi) st.sesi.setMirror(pengaturan.mirror);
 });
+$("a-gelap").addEventListener("change", e => {
+  pengaturan.gelap = e.target.checked; simpanPengaturan();
+  terapkanGelap();
+});
 $("a-suara").addEventListener("change", e => { pengaturan.suara = e.target.checked; simpanPengaturan(); if (e.target.checked) bunyi(); });
 $("a-kecepatan").addEventListener("change", e => { pengaturan.kecepatan = +e.target.value; simpanPengaturan(); });
+$("a-hapus-progres").addEventListener("click", () => {
+  if (!confirm("Hapus semua progres belajar yang tersimpan?")) return;
+  localStorage.removeItem("isyarat-progres");
+  toast("Progres belajar dihapus.");
+});
 $("a-reset").addEventListener("click", () => {
   if (!confirm("Kembalikan semua pengaturan ke awal?")) return;
   Object.assign(pengaturan, DEFAULT);
   simpanPengaturan();
+  terapkanGelap();
   renderAtur();
   toast("Pengaturan dikembalikan.");
 });

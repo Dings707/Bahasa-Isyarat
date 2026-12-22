@@ -4,6 +4,11 @@
 export const HURUF = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 export const BERGERAK = new Set(["J", "Z"]);
 export const ANGKA = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
+export const SAPAAN = ["Hai lagi sibuk apa", "Terima kasih"];
+export const VIDEO_URUTAN = {
+  "Hai lagi sibuk apa": ["Hai", "Lagi", "Sibuk", "Apa"],
+  "Terima kasih": ["Terima", "Kasih"],
+};
 
 export const LANGKAH = {
   A: [
