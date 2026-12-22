@@ -1,39 +1,44 @@
 # Isyarat — Belajar Bahasa Isyarat (SIBI)
 
-Aplikasi web statis. Semua pemrosesan kamera berjalan di browser, gambar tidak dikirim ke server.
+Aplikasi web statis untuk belajar Bahasa Isyarat Indonesia (SIBI). Semua pemrosesan kamera berjalan di browser menggunakan MediaPipe, gambar tidak dikirim ke server.
 
-## Cara menjalankan di VS Code
+> **Catatan:** Proyek ini dibuat untuk keperluan **tugas kuliah (pembelajaran non-komersial)**.
 
-1. Buka folder `isyarat-app` di VS Code (File → Open Folder).
-2. Pasang ekstensi **Live Server** (ikon Extensions → cari "Live Server" → Install).
-3. Klik kanan `index.html` → **Open with Live Server**.
-4. Browser terbuka di `http://127.0.0.1:5500`.
-5. Klik **Aktifkan kamera** dan izinkan akses kamera.
+## Fitur Utama
 
-Alternatif tanpa ekstensi: buka terminal di folder ini, jalankan `python -m http.server 8000`, lalu buka `http://localhost:8000` di Chrome.
+- **Belajar**: Katalog isyarat dengan video peraga dan audio pelafalan untuk:
+  - **Alfabet** (`A`–`Z`)
+  - **Angka** (`1`–`10`)
+  - **Sapaan** (*"Hai lagi sibuk apa"*, *"Terima kasih"*)
+- **Praktik**: Latihan menirukan isyarat secara langsung dengan umpan balik kamera.
+- **Tantangan**: Soal berwaktu untuk menguji pengenalan isyarat.
+- **Atur**: Cermin kamera, **Mode gelap**, efek suara, kecepatan video, hapus progres belajar, dan reset pengaturan.
 
-Jangan membuka `index.html` dengan double-click, karena data gestur dan modul JavaScript tidak akan terbaca.
+## Cara Menjalankan
 
-## Struktur
+1. Buka folder proyek di VS Code (`File → Open Folder`).
+2. Pasang ekstensi **Live Server**, lalu klik kanan `index.html` → **Open with Live Server**.
+3. Alternatif tanpa ekstensi: jalankan `python -m http.server 8000` di terminal, lalu buka `http://localhost:8000`.
+4. Klik **Aktifkan kamera** dan izinkan akses kamera di browser.
 
-- `index.html`: kerangka semua layar
-- `css/style.css`: tampilan
-- `js/app.js`: navigasi, belajar, praktik, tantangan, pengaturan
-- `js/kamera.js`: kamera, MediaPipe, normalisasi, klasifikasi (sama dengan prototipe SIBI)
-- `js/katalog.js`: daftar huruf dan langkah pembentukan tangan
-- `data/gestur-sibi.json`: data gestur hasil rekaman dari prototipe SIBI
+> Jangan membuka `index.html` dengan *double-click* (`file://`), karena data JSON gestur dan modul JavaScript tidak akan terbaca.
 
-## Video dan audio peraga
+## Struktur Proyek
 
-Letakkan berkas berikut:
-- `assets/video/A_depan.mp4`, `assets/video/B_depan.mp4`, dan seterusnya untuk setiap huruf
-- `assets/audio/A.mp3` untuk pelafalan
+- `index.html`: Kerangka seluruh layar aplikasi
+- `css/style.css`: Tampilan antarmuka (termasuk mode gelap dan frasa panjang)
+- `js/app.js`: Navigasi, belajar, praktik, tantangan, dan pengaturan
+- `js/kamera.js`: Kamera, MediaPipe Hands, normalisasi landmark, dan klasifikasi
+- `js/katalog.js`: Daftar alfabet, angka, sapaan, urutan video, dan langkah pembentukan tangan
+- `data/gestur-sibi.json`: Data gestur alfabet (`A`–`Z`)
+- `data/angka-sibi.json`: Data gestur angka (`1`–`10`)
+- `data/sapaan-sibi.json`: Data gestur sapaan
+- `assets/video/`: Video peraga (`<Nama>_depan.mp4`)
+- `assets/audio/`: Audio pelafalan (`<Nama>.mp3`)
 
-Jika berkas belum ada, aplikasi menampilkan placeholder dan tidak error.
+## Sumber & Catatan
 
-## Catatan
-
+- **Sumber video peraga angka & sapaan**: [Kemendikdasmen — SIBI PKPLK](https://pkplk.kemendikdasmen.go.id/sibi/)
 - MediaPipe dan model tangan dimuat dari internet pada kunjungan pertama.
-- Huruf J dan Z dipelajari lewat video (isyarat bergerak), tidak dinilai kamera.
-- Isi langkah pembentukan tangan masih contoh dan perlu divalidasi penutur atau guru SLB.
-- Ambang kecocokan ada di `js/kamera.js` (konstanta `AMBANG`). Ubah jika terlalu mudah atau terlalu sulit diterima.
+- Huruf bergerak (`J` dan `Z`) dipelajari lewat video, tidak dinilai kamera.
+- Ambang kecocokan kamera dapat disesuaikan pada konstanta `AMBANG` di `js/kamera.js`.
